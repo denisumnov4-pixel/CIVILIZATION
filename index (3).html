@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Civilization VI — Командный рейтинг</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Cinzel:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d1119;--bg2:#161d2b;--card:#1a2234;--line:#c9a24a;--line2:#4a3f26;--gold:#f0cf7a;--tx:#e8e2d0;--mut:#9a9378;--ok:#6fcf8a;--bad:#e0675a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1d2840 0,var(--bg) 60%) fixed,var(--bg);color:var(--tx);font:16px/1.4 Philosopher,Georgia,serif;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+header{text-align:center;padding:18px 0 8px}
+header small{letter-spacing:.35em;color:var(--mut);font-size:12px}
+h1{margin:4px 0;font-size:clamp(26px,6vw,44px);color:var(--gold);text-shadow:0 0 18px #c9a24a55;letter-spacing:.06em}
+#sync{font-size:12px;color:var(--mut)}
+nav{display:flex;gap:6px;margin:12px 0}
+nav{flex-wrap:wrap}nav button{flex:1;min-width:110px}.big2{font-size:28px;color:var(--gold)}
+button{font:inherit;cursor:pointer;color:var(--tx);background:linear-gradient(#27324b,#1a2234);border:1px solid var(--line2);border-radius:8px;padding:9px 12px}
+button:hover{border-color:var(--line)}
+button.on,.big{border-color:var(--line);color:var(--gold)}
+.big{width:100%;padding:14px;font-size:20px;font-weight:700;letter-spacing:.05em;background:linear-gradient(#6b5420,#3b2e12);box-shadow:0 0 16px #c9a24a44}
+.card{background:var(--card);border:1px solid var(--line2);border-top:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:9px 12px;flex:1;min-width:0}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--line2);border-radius:20px;padding:4px 6px 4px 12px;cursor:pointer}
+.chip.off{opacity:.4;text-decoration:line-through}
+.chip b{color:var(--bad);padding:0 6px}
+.stp{display:flex;align-items:center;gap:10px}
+.stp span{font-size:26px;min-width:30px;text-align:center;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.team{border:1px solid var(--tc);border-radius:10px;padding:10px;background:var(--bg2)}
+.team h3{margin:0 0 8px;color:var(--tc)}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line2)}
+.pl em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.pl button{padding:4px 9px}
+.dlc{color:var(--line);font-size:11px;border:1px solid var(--line2);border-radius:4px;padding:0 4px;margin-left:4px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line2)}
+th{color:var(--mut);font-weight:400;font-size:13px}
+td.r{font-size:20px;color:var(--gold)}
+.mut{color:var(--mut)}
+.win{color:var(--ok)}
+.g{border-bottom:1px solid var(--line2);padding:10px 0}
+.g:last-child{border:0}.opt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.opt button{flex:1;min-width:110px;text-align:left;font-size:13px}.bn{opacity:.35;text-decoration:line-through}select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:9px}
+body{background:url("data:image/svg+xml,%3Csvg width='28' height='49' viewBox='0 0 28 49' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23c9a24a' fill-opacity='.06'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") fixed,radial-gradient(ellipse at 50% -10%,#26375f 0,#0d1119 62%) fixed,#0b0f17}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000b 100%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+header{padding:22px 0 6px}
+.logo{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:800 26px Cinzel,Philosopher,serif;color:var(--gold);border:2px solid var(--line);background:radial-gradient(circle,#2c3a5e,#121828);box-shadow:0 0 0 4px #0d1119,0 0 0 5px var(--line2),0 0 28px #c9a24a66}
+h1{font-family:Cinzel,Philosopher,serif;font-weight:800;letter-spacing:.14em;background:linear-gradient(#fff4c9,#e0b64a 55%,#a67c28);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 8px #c9a24a55)}
+.sub{letter-spacing:.4em;color:var(--mut);font-size:12px}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--line);margin:10px auto;max-width:360px}.orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+nav{gap:0;border-bottom:1px solid var(--line2);margin:14px 0 16px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;font-size:15px;letter-spacing:.04em;color:var(--mut)}
+nav button.on{color:var(--gold);border-bottom-color:var(--line);background:linear-gradient(transparent,#c9a24a22)}
+nav button:hover{color:var(--tx)}
+.card{background:linear-gradient(180deg,#1d2640,#141b2c);border:1px solid var(--line2);border-radius:4px;padding:18px;box-shadow:0 8px 24px #0008,inset 0 0 0 3px #0d1119,inset 0 0 0 4px var(--line2)}
+h2{font-family:Cinzel,Philosopher,serif;display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.18em}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+button{border-radius:4px;background:linear-gradient(#2d3a5a,#18203a);box-shadow:inset 0 1px 0 #ffffff14;transition:.15s}
+button:hover{filter:brightness(1.25);transform:translateY(-1px)}
+.big{border-radius:6px;font-family:Cinzel,Philosopher,serif;color:#1a1204;background:linear-gradient(#f6dc8d,#c9a24a 55%,#8c6a22);border:1px solid #fff0b8;text-shadow:0 1px 0 #fff6;box-shadow:0 0 0 3px #0d1119,0 0 0 4px var(--line),0 0 26px #c9a24a77;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px #0d1119,0 0 0 4px var(--line),0 0 42px #f0cf7acc}}
+@media(prefers-reduced-motion:reduce){.big{animation:none}}
+.chip{border-radius:4px;background:linear-gradient(#222c47,#171e33);padding:6px 8px 6px 12px}
+.team{border-radius:4px;border:1px solid var(--line2);border-top:4px solid var(--tc);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 16%,#141b2c),#141b2c 70%);box-shadow:0 6px 16px #0008}
+.team h3{font-family:Cinzel,Philosopher,serif;letter-spacing:.12em;text-transform:uppercase;font-size:15px}
+.who{display:flex;gap:10px;align-items:center}
+.hx{width:44px;height:48px;flex:none;display:grid;place-items:center;font:800 20px Cinzel,Philosopher,serif;font-style:normal;color:#fff;text-shadow:0 1px 3px #000;background:linear-gradient(145deg,hsl(var(--h) 60% 52%),hsl(var(--h) 60% 20%));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+tr:hover td{background:#ffffff08}
+tr:nth-child(2) td{background:linear-gradient(90deg,#c9a24a2e,transparent)}
+td.r,.big2{font-family:Cinzel,Philosopher,serif;font-weight:800}
+input:focus,select:focus{outline:none;border-color:var(--line);box-shadow:0 0 0 2px #c9a24a44}
+.gd{border-top:1px solid var(--line2)}.gh{display:flex;gap:10px;align-items:center;cursor:pointer;padding:8px 0}.gh span{margin-left:auto;color:var(--gold)}.gb{padding:0 0 10px 54px}.gb p{margin:6px 0}
+ul{padding-left:20px;margin:0}li{margin:6px 0}
+.hero{text-align:center}.hero p{max-width:520px;margin:10px auto;color:var(--mut)}.mn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;width:100%}nav button{min-width:88px;font-size:14px;padding:9px 6px}a{color:var(--gold)}
+.pl{flex-wrap:wrap}.ged select,.ged input{flex:1;min-width:140px}
+/* parchment theme */
+:root{color-scheme:light;--bg:#e6d6aa;--bg2:#f4e9c9;--card:#f6edd1;--line:#9a6b1e;--line2:#cdb98a;--gold:#7a4f12;--tx:#3a2a18;--mut:#7c6a4d;--ok:#2f7a4a;--bad:#a63a2e}
+body{color:var(--tx);background-color:#e6d6aa;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500'%3E%3Cg fill='%237a5a2a' fill-opacity='.14' stroke='%237a5a2a' stroke-opacity='.3' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M110 90L210 70L290 95L300 150L260 190L230 250L190 230L150 170L100 140Z'/%3E%3Cpath d='M240 270L300 275L330 330L300 420L270 440L250 360Z'/%3E%3Cpath d='M470 90L540 80L570 110L540 140L490 140Z'/%3E%3Cpath d='M480 170L570 165L600 240L570 340L520 360L490 280Z'/%3E%3Cpath d='M580 80L760 70L880 110L860 190L780 230L700 200L640 170L590 130Z'/%3E%3Cpath d='M790 320L870 315L890 370L820 385Z'/%3E%3Cpath d='M300 40L360 35L350 75L310 70Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%237a5a2a' stroke-opacity='.16'%3E%3Cpath d='M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500'/%3E%3Cpath d='M900 400L910 440L900 480L890 440ZM860 440L900 430L940 440L900 450Z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0,#f7edcf,#e3d3a6 85%);background-repeat:no-repeat,repeat,no-repeat;background-position:center 90px,0 0,0 0;background-size:min(1200px,160vw) auto,200px 200px,auto;background-attachment:fixed,scroll,fixed}
+body::before{background:radial-gradient(ellipse at center,transparent 55%,#5a3a1255 100%)}
+.logo{color:#f6e7b8;background:radial-gradient(circle at 35% 30%,#d24a47,#7a1518);border:3px double #f0d78c;box-shadow:0 0 0 3px #7a4f12,0 6px 14px #0006}
+h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#4a2f10;filter:none;text-shadow:0 1px 0 #fff9}
+h2{color:#7a1518}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:#eadcb4;border-bottom:2px solid var(--line);padding-top:4px}
+nav button{flex:0 0 auto;white-space:nowrap;color:var(--mut)}
+nav button.on{color:#7a1518;border-bottom-color:#7a1518;background:linear-gradient(transparent,#b3262a18)}
+nav button:hover{color:var(--tx)}
+.card{background:linear-gradient(180deg,#fbf3dae8,#f3e7c6e8);border:1px solid #b99a5a;border-radius:6px;overflow-x:auto;box-shadow:0 6px 16px #5a3a1230,inset 0 0 0 3px #f6ecd0,inset 0 0 0 4px #cdb27a}
+button{min-height:40px;color:var(--tx);background:linear-gradient(#fbf1d3,#ead7a3);border:1px solid #b99a5a;box-shadow:inset 0 1px 0 #fff9,0 1px 2px #0002}
+button:hover{filter:none;background:#fff6dc;border-color:var(--line)}
+button.on{background:linear-gradient(#e6c06a,#c99a3a);color:#3a2408;border-color:#8a5d14}
+nav button,nav button.on:hover{box-shadow:none}
+.big{color:#fff3d6;background:linear-gradient(#c43c3c,#8f1f22);border:2px solid #e8c874;text-shadow:0 1px 0 #0007;box-shadow:0 0 0 3px #f3e7c8,0 0 0 4px #7a1518,0 8px 18px #7a151855}
+.big:hover{background:linear-gradient(#d24848,#9b2326)}
+@keyframes glow{50%{box-shadow:0 0 0 3px #f3e7c8,0 0 0 4px #7a1518,0 8px 30px #b3262aaa}}
+.chip{color:var(--tx);background:linear-gradient(#fbf1d3,#ead7a3);border:1px solid #b99a5a}
+input,select{background:#fffaf0;color:var(--tx);border:1px solid #b99a5a}
+.team{background:#fbf4de;border:1px solid #b99a5a;border-top:0;box-shadow:0 4px 12px #5a3a1230;padding-top:0;overflow:hidden}
+.team h3{margin:0 -10px 8px;padding:8px 10px;color:#fff;text-shadow:0 1px 0 #0006;background:color-mix(in srgb,var(--tc) 72%,#3a2a18)}
+.hx{clip-path:none;border-radius:50%;width:46px;height:46px;border:3px double #f3e2b0;box-shadow:0 0 0 2px var(--line),0 3px 6px #0004;background:radial-gradient(circle at 35% 30%,hsl(var(--h) 55% 58%),hsl(var(--h) 55% 28%))}
+.mn{background:linear-gradient(#fbf3da,#efe0b8);border:1px solid #b99a5a;border-radius:6px;box-shadow:0 3px 8px #5a3a1230}
+.mn>span:first-child{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff6dc,#e6cf94);border:2px solid var(--line);font-size:24px!important}
+tr:hover td{background:#00000008}
+tr:nth-child(2) td{background:linear-gradient(90deg,#d9a52e44,transparent)}
+svg polyline{stroke:#7a1518}
+@media(max-width:640px){.wrap{padding:10px}h1{font-size:30px}.card{padding:14px}.grid{grid-template-columns:1fr}#home .grid{grid-template-columns:1fr 1fr}.mn{padding:10px}.mn>span:last-child{font-size:12px}td,th{padding:6px 4px;font-size:14px}.row{gap:6px}}
+/* tabs + title screen */
+nav{gap:4px;padding:6px 4px 0;align-items:flex-end;border-bottom:4px solid #7a4f12;background:linear-gradient(#efe2bb,#e6d5a6)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:78px;padding:8px 12px 6px;border:1px solid #b99a5a;border-bottom:0;border-radius:10px 10px 0 0;margin-bottom:-4px;background:linear-gradient(#e9d9ab,#d6c088);color:var(--mut);box-shadow:none}
+nav button i{font-style:normal;font-size:20px;line-height:1}
+nav button span{font-size:12px;letter-spacing:.05em}
+nav button.on{padding-top:12px;background:linear-gradient(#fff7de,#f6e9c2);color:#7a1518;border-color:#7a4f12;border-top:4px solid #b3262a;font-weight:700}
+nav button:hover{filter:none;transform:none;color:var(--tx)}
+header{padding:8px 0 0}header .orn,header small{display:none}header .logo{width:46px;height:46px;font-size:18px;margin-bottom:4px}header h1{font-size:clamp(22px,5vw,30px);margin:0}header .sub{font-size:10px}
+.title{text-align:center;padding:18px 0 8px}
+.seal{width:110px;height:110px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:800 42px Cinzel,serif;color:#f6e7b8;background:radial-gradient(circle at 35% 30%,#d24a47,#7a1518);border:4px double #f0d78c;box-shadow:0 0 0 4px #7a4f12,0 10px 24px #0006}
+.kick{letter-spacing:.4em;color:var(--mut);font-size:12px}
+.tt{font-size:clamp(34px,9vw,64px)!important;margin:4px 0}
+.lead{max-width:520px;margin:10px auto 18px;color:var(--mut)}
+.menu{display:grid;gap:10px;max-width:380px;margin:0 auto}
+.menu button{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:17px;text-align:left;font-family:Cinzel,Philosopher,serif;letter-spacing:.04em}
+.menu .big{justify-content:center;font-size:20px;padding:14px}
+.menu i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff6dc,#e6cf94);border:2px solid var(--line);font-size:18px}
+.stats{display:flex;justify-content:center;gap:12px;margin:22px 0 10px;flex-wrap:wrap}.stats div{min-width:92px;padding:8px 12px;background:#fbf3dacc;border:1px solid #b99a5a;border-radius:6px}.stats b{display:block;font:800 26px Cinzel,serif;color:#7a1518}.stats span{font-size:12px;color:var(--mut)}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:8px 0}.pd{width:100px;padding:8px 4px;background:#fbf3dacc;border:1px solid #b99a5a;border-radius:6px 6px 0 0;display:flex;flex-direction:column;gap:2px}.pd.p1{padding-top:22px;border-color:var(--line)}.pd.p0{padding-top:12px}.pd .md{font-size:24px}.pd span{color:#7a1518;font-weight:700}
+.last{margin-top:10px;font-size:14px}
+@media(max-width:640px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-bottom:0;border-top:3px solid #7a4f12;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:2px;box-shadow:0 -4px 14px #0004}nav button{flex:1 0 66px;min-width:0;border:0;border-radius:8px;margin:0;background:none;padding:6px 2px}nav button.on{border:0;background:#b3262a22;box-shadow:inset 0 -3px #b3262a;padding-top:6px}body{padding-bottom:84px}}
+</style></head>
+<body><div class="wrap">
+<header id="hd"><div class="logo">VI</div><small>SID MEIER’S</small><h1>CIVILIZATION</h1><div class="sub">КОМАНДНЫЙ РЕЙТИНГ</div><div class="orn"><span></span>◆<span></span></div><div id="sync"></div></header>
+<nav><button data-t="home"><i>🏠</i><span>Главная</span></button><button data-t="lobby"><i>🏰</i><span>Лобби</span></button><button data-t="match"><i>⚔</i><span>Партия</span></button><button data-t="rating"><i>🏆</i><span>Рейтинг</span></button><button data-t="prof"><i>👤</i><span>Профили</span></button><button data-t="hist"><i>📜</i><span>Летопись</span></button><button data-t="civs"><i>📊</i><span>Статистика</span></button><button data-t="guide"><i>📖</i><span>Гайды</span></button></nav>
+
+<div id="lobby" hidden>
+ <div class="card"><h2>Участники</h2>
+  <div class="row"><input id="nm" placeholder="Имя игрока" maxlength="24"><button data-a="add">＋ Добавить</button></div>
+  <p class="mut" style="margin:8px 0 6px;font-size:13px">Нажмите на имя, чтобы убрать игрока из партии. Крестик — удалить из списка.</p>
+  <div id="chips" class="row"></div></div>
+ <div class="card"><h2>Настройки партии</h2><div id="opts"></div></div>
+ <div id="cur"></div>
+</div>
+<div id="home"></div>
+<div id="match" hidden></div>
+<div id="prof" hidden><div class="card"><h2 id="pt">Новый профиль</h2><div class="grid"><input id="pn" placeholder="Имя" maxlength="24"><input id="ph" type="number" min="0" placeholder="Часы в Civ VI"><input id="pd" placeholder="Discord (ник или ссылка)" maxlength="80"><input id="ps" placeholder="Ссылка на Steam" maxlength="200"></div><div class="row" style="margin-top:10px"><button data-a="psave" class="on">💾 Сохранить профиль</button><button data-a="pcancel">Отмена</button></div></div><div id="plist"></div></div>
+<div id="rating" hidden></div>
+<div id="hist" hidden></div>
+<div id="civs" hidden></div>
+<div id="guide" hidden><div class="card"><input id="gq" placeholder="🔍 Поиск лидера или цивилизации"></div><div id="gl"></div></div>
+<footer class="card" style="text-align:center"><div class="row" style="justify-content:center"><button data-a="exp">⬇ Экспорт данных</button><button data-a="imp">⬆ Импорт данных</button><button data-a="dg">🔧 Проверка сервера</button></div><p class="mut" style="font-size:13px;margin:10px 0 0">Рейтинг хранится в браузере. Чтобы перенести его на другое устройство или в репозиторий, сохраните файл и загрузите его снова.</p><pre id="dg" class="mut" style="white-space:pre-wrap;text-align:left;font-size:12px"></pre><input type="file" id="imf" accept=".json,application/json" hidden></footer>
+</div>
+
+<script>
+const CIV=`Америка|Теодор Рузвельт|0
+Арабия|Саладин|0
+Ацтеки|Монтесума|0
+Бразилия|Педру II|0
+Китай|Цинь Шихуанди|0
+Египет|Клеопатра|0
+Англия|Виктория|0
+Франция|Екатерина Медичи|0
+Германия|Фридрих Барбаросса|0
+Греция|Перикл|0
+Индия|Ганди|0
+Япония|Ходзё Токимунэ|0
+Конго|Мвемба а Нзинга|0
+Норвегия|Харальд Суровый|0
+Рим|Траян|0
+Россия|Пётр I|0
+Скифия|Томирис|0
+Испания|Филипп II|0
+Шумер|Гильгамеш|0
+Нубия|Аманиторе|1
+Персия|Кир II|1
+Македония|Александр|1
+Польша|Ядвига|1
+Австралия|Джон Кёртин|1
+Индонезия|Гитарджа|1
+Кхмеры|Джаяварман VII|1
+Майя|Лади Шестой Небесный|1
+Гран-Колумбия|Симон Боливар|1
+Эфиопия|Менелик II|1
+Вавилон|Хаммурапи|1
+Византия|Василий II|1
+Галлия|Амбиорикс|1
+Вьетнам|Ба Чьеу|1
+Корея|Седжон|1
+Монголия|Чингисхан|1
+Нидерланды|Вильгельмина|1
+Шотландия|Роберт Брюс|1
+Грузия|Тамара|1
+Мапуче|Лаутаро|1
+Кри|Паундмейкер|1
+Зулусы|Шака|1
+Венгрия|Матьяш Корвин|1
+Инки|Пачакутек|1
+Мали|Манса Муса|1
+Маори|Купе|1
+Османы|Сулейман|1
+Финикия|Дидона|1
+Швеция|Кристина|1
+Канада|Уилфрид Лорье|1`.split("\n").map(l=>{const[n,l2,d]=l.split("|");return{n,l:l2,d:+d}});
+const TN=["Красные","Синие","Зелёные","Золотые","Фиолетовые","Оранжевые"],TC=["#e0675a","#5a9be8","#5fbf7a","#e8c04a","#ac82dc","#e8935a"];
+const DB_URL=""||new URLSearchParams(location.search).get("db")||"";
+const N="civilization-f90d9-default-rtdb",DBS=DB_URL?[DB_URL.endsWith(".json")?DB_URL.slice(0,-5):DB_URL]:["https://"+N+".firebaseio.com","https://"+N+".europe-west1.firebasedatabase.app","https://"+N+".asia-southeast1.firebasedatabase.app"];
+let DBB=DBS[0],dbi=0;
+const D={pl:[],g:[],cur:null,t:2,dlc:true,ban:[],pick:false,bal:false,man:false,cm:false,dx:[],pr:[]};
+let S=JSON.parse(JSON.stringify(D)),tab="home",ref=null,cloud=false,banOpen=false,spinning=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ci=n=>CIV.find(c=>c.n===n)||{n,l:"",d:0};
+
+function save(){const j=JSON.stringify(S);try{localStorage.setItem("civ6",j)}catch(e){}lastJ=j;if(ref)ref.set({j}).catch(()=>{});if(DBB&&ready)push();render()}
+function set(j){try{S=Object.assign(JSON.parse(JSON.stringify(D)),JSON.parse(j))}catch(e){}}
+
+function rate(){const R={},W={},G={},H={};
+for(const g of S.g){g.teams.forEach(t=>t.m.forEach(p=>{R[p.n]??=1000;G[p.n]=(G[p.n]||0)+1}));
+const avg=t=>t.m.reduce((a,p)=>a+R[p.n],0)/t.m.length,A=g.teams.map(avg),w=g.teams[g.w];
+w.m.forEach(p=>W[p.n]=(W[p.n]||0)+1);
+g.teams.forEach((t,i)=>{if(i==g.w)return;const d=24*(1-1/(1+10**((A[i]-A[g.w])/400)));w.m.forEach(p=>R[p.n]+=d);t.m.forEach(p=>R[p.n]-=d)});g.teams.forEach(t=>t.m.forEach(p=>(H[p.n]??=[1000]).push(Math.round(R[p.n]))))}
+return Object.keys(R).map(n=>({n,r:Math.round(R[n]),w:W[n]||0,g:G[n]||0,h:H[n]||[1000]})).sort((a,b)=>b.r-a.r)}
+
+function draw(){const act=S.pl.filter(p=>p.on).map(p=>p.n);
+if(act.length<S.t)return alert("Игроков меньше, чем команд");
+const cs=sh(pool()),teams=Array.from({length:S.t},()=>({m:[]})),k=S.pick&&cs.length>=act.length*3;if(cs.length<act.length)return alert("Слишком много банов: не хватает цивилизаций");
+const R0=Object.fromEntries(rate().map(p=>[p.n,p.r])),ps=sh(act),TM=Object.fromEntries(S.pl.map((p,i)=>[p.n,p.tm!=null?p.tm%S.t:i%S.t]));if(S.bal)ps.sort((a,b)=>(R0[b]??1000)-(R0[a]??1000));ps.forEach((n,i)=>{const q=i%S.t,ti=S.man?TM[n]:S.bal&&(i/S.t|0)%2?S.t-1-q:q;teams[ti].m.push(S.cm?{n,c:null,o:[]}:k?{n,c:null,o:cs.slice(i*3,i*3+3)}:{n,c:cs[i%cs.length]})});
+if(S.man&&teams.some(t=>!t.m.length))return alert("В каждой команде должен быть хотя бы один игрок");
+S.cur={teams,dlc:S.dlc,dx:[...S.dx]};tab="match";save();spin(".cv")}
+function reroll(a,b){const used=new Set(S.cur.teams.flatMap(t=>t.m.flatMap(p=>[p.c,...(p.o||[])])));
+const f=pool(S.cur.dlc,S.cur.dx||[]).filter(i=>!used.has(i));if(!f.length)return;
+S.cur.teams[a].m[b].c=f[Math.random()*f.length|0];save();spin(`[data-sp="${a}-${b}"]`)}
+function fin(w){const vt=$("#vt")?.value||"",mp=$("#mp")?.value.trim()||"";S.g.push({id:Date.now(),d:new Date().toLocaleDateString("ru-RU"),dlc:S.cur.dlc,w,vt,mp,
+teams:S.cur.teams.map((t,i)=>({nm:TN[i],m:t.m.map(p=>({n:p.n,c:CIV[p.c].n}))}))});S.cur=null;tab="rating";save()}
+
+let pf=null,go=null,pe=null,lastJ="",ce=null,ge=null;
+let SYN=null,ready=false,pend=0,tp=0,lastP="",SERR="",dirty=0;
+async function diag(){const o=$("#dg");o.textContent="Проверяю…";let t="";for(const u of DBS){try{const r=await fetch(u+"/_test.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(Date.now())});t+=u+"\n  запись: HTTP "+r.status+(r.ok?" ✓":" "+JSON.stringify(await r.json().catch(()=>"")))+"\n"}catch(e){t+=u+"\n  нет связи ("+e.message+")\n"}o.textContent=t}}
+const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(q=>[q,v[q]])):v);
+const split=s=>({g:Object.fromEntries(s.g.map(x=>[x.id,x])),pr:Object.fromEntries(s.pr.map(x=>[x.id,x])),pl:s.pl,cur:s.cur,st:{t:s.t,dlc:s.dlc,ban:s.ban,pick:s.pick,bal:s.bal,man:s.man,cm:s.cm,dx:s.dx}});
+function dfs(a,b){const u={};for(const k of["g","pr"]){const A=a?a[k]:{},B=b[k];for(const id in B)if(cj(B[id])!==cj(A[id]))u[k+"/"+id]=B[id];for(const id in A)if(!(id in B))u[k+"/"+id]=null}
+for(const k of["pl","cur","st"])if(cj(a&&a[k])!==cj(b[k]))u[k]=b[k]??null;return u}
+function push(){const n=split(S),u=dfs(SYN,n);if(!Object.keys(u).length){dirty=0;return}const prev=SYN;SYN=n;pend++;
+fetch(DBB+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)}).then(r=>r.ok?(SERR="",dirty=0,render()):r.json().catch(()=>({})).then(e=>{throw e.error||"HTTP "+r.status})).catch(e=>{SERR="Запись: "+e;SYN=prev;dirty=1;render()}).finally(()=>{pend--;tp=Date.now()})}
+function pull(){if(pend||dirty||Date.now()-tp<3000)return;
+fetch(DBB+".json").then(r=>r.json()).then(o=>{if(o&&o.error){SERR="Чтение: "+o.error;throw 0}SERR="";o=o||{};const p=cj(o);if(ready&&p===lastP)return;lastP=p;
+if(!ready&&!o.g&&!o.pr&&!o.pl&&!o.cur&&!o.st){SYN=split(JSON.parse(JSON.stringify(D)));ready=true;push();render();return}
+const m=JSON.parse(JSON.stringify(D));m.g=Object.values(o.g||{}).sort((a,b)=>a.id-b.id);m.pr=Object.values(o.pr||{}).sort((a,b)=>a.id-b.id);m.pl=o.pl||[];m.cur=o.cur||null;Object.assign(m,o.st||{});
+if(m.cur)m.cur.teams.forEach(t=>t.m.forEach(q=>{q.o=q.o||[];if(q.c===undefined)q.c=null}));
+S=m;SYN=split(S);ready=true;try{localStorage.setItem("civ6",JSON.stringify(S))}catch(e){}if(!spinning)render()}).catch(()=>{if(!ready&&dbi<DBS.length-1){DBB=DBS[++dbi];pull()}else if(!ready&&!SERR){SERR="Не удалось связаться с базой (проверьте адрес и регион)";render()}})}
+const VT=["Научная","Культурная","Доминирование","Религиозная","По очкам","Другая"];
+function selHtml(a,b,cur){const tk=new Set(S.cur.teams.flatMap(t=>t.m.map(q=>q.c)));return`<select data-ch="cp" data-i="${a}" data-j="${b}" style="width:100%;margin-top:6px"><option value="">— выберите цивилизацию —</option>${CIV.map((c,k)=>`<option value="${k}"${k===cur?" selected":""}${tk.has(k)&&k!==cur?" disabled":""}>${c.n} — ${c.l}${c.d?" (DLC)":""}</option>`).join("")}</select>`}
+function geHtml(g){return`<div class="ged"><div class="row"><span class="mut">Победитель</span><select data-f="w">${g.teams.map((t,i)=>`<option value="${i}"${i==g.w?" selected":""}>${t.nm}</option>`).join("")}</select><select data-f="vt"><option value="">Тип победы…</option>${VT.map(v=>`<option${v==g.vt?" selected":""}>${v}</option>`).join("")}</select><input data-f="mp" value="${esc(g.mp||"")}" placeholder="Карта, сложность"></div>${g.teams.map((t,i)=>`<div class="mut" style="margin-top:8px">⚑ ${t.nm}</div>${t.m.map((p,j)=>`<div class="row" style="margin:4px 0"><b style="min-width:90px">${esc(p.n)}</b><select data-f="c" data-i="${i}" data-j="${j}">${CIV.map(c=>`<option${c.n==p.c?" selected":""}>${c.n}</option>`).join("")}</select></div>`).join("")}`).join("")}<div class="row" style="margin-top:10px"><button data-a="gsave" data-i="${g.id}" class="on">💾 Сохранить</button><button data-a="gcancel">Отмена</button></div></div>`}
+const hu=u=>/^https?:/i.test(u||"");
+function homeHtml2(){const R=rate(),lg=S.g[S.g.length-1],pod=[R[1],R[0],R[2]],me=["🥈","🥇","🥉"],fi=S.cur?["match","ПРОДОЛЖИТЬ ПАРТИЮ"]:["lobby","НОВАЯ ПАРТИЯ"],
+L=[...(S.cur?[["lobby","🏰","Новая партия"]]:[]),["rating","🏆","Рейтинг"],["prof","👤","Профили"],["guide","📖","Гайды по лидерам"],["hist","📜","Летопись"],["civs","📊","Статистика"]];
+return`<div class="title"><div class="seal">VI</div><div class="kick">SID MEIER’S</div><h1 class="tt">CIVILIZATION</h1><div class="sub">КОМАНДНЫЙ ХАБ</div><div class="orn"><span></span>◆<span></span></div><p class="lead">Соберите друзей, разделитесь на команды, получите случайные цивилизации (с DLC или без) и ведите общий рейтинг побед. Гайды подскажут, как играть за каждого лидера.</p><div class="menu"><button class="big" data-t="${fi[0]}">▶ ${fi[1]}</button>${L.map(m=>`<button data-t="${m[0]}"><i>${m[1]}</i>${m[2]}</button>`).join("")}</div><div class="stats"><div><b>${S.pr.length}</b><span>профилей</span></div><div><b>${S.g.length}</b><span>партий</span></div><div><b>${CIV.length}</b><span>цивилизаций</span></div></div>${R.length?`<div class="mut" style="letter-spacing:.2em;margin-top:16px">ЛИДЕРЫ</div><div class="pod">${pod.map((p,i)=>p?`<div class="pd p${i}"><div class="md">${me[i]}</div><b>${esc(p.n)}</b><span>${p.r}</span></div>`:"").join("")}</div>`:""}${lg?`<div class="last mut">Последняя партия · ${lg.d}: победили <b>${lg.teams[lg.w].m.map(p=>esc(p.n)).join(", ")}</b>${lg.vt?" · "+esc(lg.vt):""}</div>`:""}<div class="mut" style="font-size:12px;margin-top:14px">${$("#sync").textContent}</div></div>`}
+function homeHtml(){const top=rate()[0],M=[["lobby","🏰","Новая партия","Игроки, команды, рандом цивилизаций"],["match","⚔","Текущая партия","Результат раздачи и итог игры"],["rating","🏆","Рейтинг","Таблица лидеров и карточки игроков"],["prof","👤","Профили","Имя, часы, Discord и Steam"],["guide","📖","Гайды","Как играть за каждого лидера"],["hist","📜","Летопись","Все сыгранные партии"]];
+return`<div class="card hero"><div class="orn"><span></span>◆<span></span></div><p>Командный хаб для Civilization VI: соберите друзей в лобби, разделитесь на команды и получите случайные цивилизации (с DLC или без). Итоги партий попадают в общий рейтинг, у каждого игрока есть профиль, а в гайдах — подсказки по каждому лидеру.</p><div class="row" style="justify-content:center;gap:28px;margin:14px 0"><div><div class="big2">${S.pr.length}</div><div class="mut">профилей</div></div><div><div class="big2">${S.g.length}</div><div class="mut">партий</div></div><div><div class="big2">${top?esc(top.n):"—"}</div><div class="mut">лидер рейтинга</div></div></div><button class="big" data-t="lobby" style="max-width:360px">▶ НАЧАТЬ ИГРУ</button></div><div class="grid">${M.map(m=>`<button class="mn" data-t="${m[0]}"><span style="font-size:26px">${m[1]}</span><b>${m[2]}</b><span class="mut">${m[3]}</span></button>`).join("")}</div>`}
+function plHtml(){return S.pr.length?`<div class="grid">${S.pr.map(p=>{const r=rate().find(x=>x.n==p.n),inl=S.pl.some(q=>q.n.toLowerCase()==p.n.toLowerCase());return`<div class="card" style="margin:0"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(p.n)}</h2><span>${r?r.r+" 🏆":""}</span></div><div class="mut" style="margin:8px 0">⏱ ${p.h} ч в Civ VI</div>${p.dc?`<div>💬 ${hu(p.dc)?`<a href="${esc(p.dc)}" target="_blank" rel="noopener noreferrer">Discord</a>`:esc(p.dc)}</div>`:""}${hu(p.st)?`<div>🎮 <a href="${esc(p.st)}" target="_blank" rel="noopener noreferrer">Steam</a></div>`:""}<div class="row" style="margin-top:10px"><button data-a="pad" data-i="${p.id}">${inl?"✓ В лобби":"＋ В лобби"}</button><button data-a="ped" data-i="${p.id}">✎</button><button data-a="pdl" data-i="${p.id}">✕</button></div></div>`}).join("")}</div>`:'<p class="mut">Профилей пока нет — создайте первый выше.</p>'}
+function psave(){const n=$("#pn").value.trim();if(!n)return alert("Укажите имя");
+const o={id:pe||Date.now(),n,h:+$("#ph").value||0,dc:$("#pd").value.trim(),st:$("#ps").value.trim()},i=S.pr.findIndex(p=>p.id==pe);
+i<0?S.pr.push(o):S.pr[i]=o;pe=null;["pn","ph","pd","ps"].forEach(k=>$("#"+k).value="");$("#pt").textContent="Новый профиль";save()}
+const GD=Object.fromEntries(`Америка|Культурная победа через национальные парки и туризм.|Селитесь на родном материке: там бонус к бою. Расширяйтесь, держите небольшую армию у границ.|Культура и туризм: киностудии, курорты, национальные парки у природных чудес.
+Арабия|Религия или наука.|Рано основывайте религию, ставьте Святыни и храмы: Саладин усиливается от последователей.|Святыня, Храм, Медресе в Кампусе, Великие учёные, Апостолы.
+Ацтеки|Ранняя агрессия, потом наука и культура.|Орлиные воины захватывают пленных и превращают их в строителей. Давите варваров и соседей.|Тлачтли, Военный лагерь, затем Кампус и Театральная площадь.
+Бразилия|Культура и туризм через Карнавалы.|Расширяйтесь рядом с лесом и джунглями: Амазонка усиливает Кампус.|Карнавал, Кампус у джунглей, Театральная площадь, Великие артисты.
+Китай|Чудеса, наука и культура.|Много строителей: они ускоряют чудеса. Стройте Великую стену.|Чудеса, Кампус, Театральная площадь, Великие писатели и учёные.
+Египет|Чудеса и религия.|Размещайте районы и чудеса вдоль реки: там бонус к производству. Рано стройте Пирамиды.|Чудеса, Святыня, торговые маршруты с другими цивилизациями.
+Англия|Морская экспансия и торговля.|Колонизируйте побережье, стройте верфи, ищите ресурсы за морем.|Гавань, Королевская верфь, Торговая площадь, флот.
+Франция|Культура: чудеса и шато.|Расширяйтесь с шато (они дают культуру), используйте шпионаж.|Шато, Театральная площадь, Великие произведения, туризм.
+Германия|Промышленность и армия.|Ганзы ставьте рядом с Промзонами: они дают производство. Следите за соседями.|Промзона, Ганза, Университет, подлодки на море.
+Греция|Культура и города-государства.|Зарабатывайте посланников, не отставайте по Театральной площади.|Театральная площадь, Акрополь, Посланники. Горго делает упор на войну.
+Индия|Религия и мирное развитие.|Мирно расширяйтесь, ставьте Ступенчатые колодцы (еда и жильё), обороняйтесь.|Святыня, Храм, Ступенчатые колодцы, Апостолы и миссионеры.
+Япония|Плотные города и соседство районов.|Стройте районы вплотную друг к другу: это главный бонус.|Кампус, Промзона, Электростанция, Университет рядом с другими районами.
+Конго|Культура и религия.|Мбанза даёт бонусы к Великим произведениям. Не гонитесь за ресурсами.|Театральная площадь, музеи, Святыни, Великие писатели.
+Норвегия|Морские налёты и религия.|Захватывайте побережье драккарами и берсерками.|Верфь, Святыня, береговые города, Стейв-церковь.
+Рим|Завоевания легионами и свободные постройки.|Легионеры строят форты, Монументы и Бани приходят бесплатно. Захватывайте соседей.|Монумент, Бани, Лагерь, затем Кампус.
+Россия|Религия и расширение по тундре.|Размещайте города в тундре (бонус), стройте Лавры для веры.|Лавра, Святыня, Великие пророки.
+Скифия|Конница и ранняя агрессия.|Конные лучники и курганы: быстро захватывайте соседей.|Лагерь, Курган, Конюшня, улучшение войск.
+Испания|Религия и колонизация.|Миссии усиливают города, конкистадоры нужны для других материков.|Миссии, Святыни, торговые маршруты.
+Шумер|Наука с зиккуратами и ранний рашь.|Боевые колесницы рано захватывают соседей, зиккураты ставьте в Кампусах.|Зиккураты, Кампус. Гильгамеш делится бонусами с союзниками.
+Нубия|Производство и оборона.|Ставьте Нубийские пирамиды на фермах, лучники Та-Сети хороши в обороне.|Нубийская пирамида, Лагерь, шахты, Промзона.
+Персия|Внезапные войны и сады.|Внезапное нападение даёт бонус. Паридаиза даёт удобства, Бессмертные сильны в бою.|Паридаиза, Лагерь, Театральная площадь.
+Македония|Завоевания и наука.|Захват городов даёт культуру и науку, используйте гипасписты и гетайров.|Лагерь, Кампус, Эврики от захватов.
+Польша|Религия и культура.|Союз с Литвой усиливает Святыни и храмы. Крылатые гусары сильны в атаке.|Святыня, Храм, Торговая площадь.
+Австралия|Туризм и производство.|Ставьте Аутбэк на открытых землях и быстро растите.|Аутбэк, побережье, культура и туризм.
+Индонезия|Береговая экспансия и религия.|Прибрежные города и острова, Кампунги.|Кампунг, Верфь, Святыня.
+Кхмеры|Религия и еда.|Прасаты и Бараи дают еду, стройте Монастыри.|Святыня, Храм, Прасат, Монастырь.
+Майя|Много компактных городов и наука.|Ставьте города плотно, Обсерватории усиливают плантации.|Обсерватория, Кампус, плантации.
+Гран-Колумбия|Милитаризм и производство.|Хасиенды и Лланэро, Боливар получает бонусы в бою.|Хасиенда, Лагерь, Промзона.
+Эфиопия|Религия и оборона на высотах.|Скальные церкви ставьте на возвышенностях, кавалерия Оромо мобильна.|Святыня, Храм, Скальная церковь.
+Вавилон|Наука через Эврики.|Эврики дают технологии, пользуйтесь Палгумом.|Кампус, Палгум, Эврики.
+Византия|Религия и оборона.|Ипподром и дромоны, религия усиливает армию.|Святыня, Храм, Ипподром.
+Галлия|Культура.|Оппидум и культура от ферм.|Оппидум, Театральная площадь, Лагерь.
+Вьетнам|Культура и партизанская оборона.|Леса и болота дают бонусы, Тхань — крепость.|Тхань, Театральная площадь, Лагерь.
+Корея|Наука.|Соуон ставьте рядом с Кампусами, хвачи держат оборону.|Кампус, Соуон, Университет.
+Монголия|Конница и завоевания.|Ортоо и Кешиг: быстро захватывайте соседей.|Лагерь, Конюшня, Ортоо.
+Нидерланды|Польдеры и торговля.|Польдеры дают еду и производство, стройте Торговую площадь.|Польдеры, Торговая площадь, Гавань.
+Шотландия|Наука и мир.|Гольф-клубы дают удобства, горцы держат оборону.|Кампус, Гольф-клуб, Университет.
+Грузия|Религия.|Цихе даёт культуру, хевсуры держат оборону.|Святыня, Цихе, Храм.
+Мапуче|Милитаризм и оборона.|Чемамуллы и налётчики Малон.|Лагерь, Конюшня, Чемамулл.
+Кри|Торговля и расширение.|Микиваху и много городов.|Торговая площадь, Лагерь, дороги.
+Зулусы|Армия и завоевания.|Корпуса и армии: Импи быстро захватывают соседей.|Лагерь, Казармы, армии.
+Венгрия|Города-государства и культура.|Термальные бани, союзы с городами-государствами.|Посланники, Театральная площадь, Бани.
+Инки|Горы и террасы.|Террасы на склонах гор, Варак'ак.|Терраса, Святыня, Кампус на склонах.
+Мали|Золото и религия.|Сугуба и шахты, торговля.|Торговая площадь, шахты, Святыня.
+Маори|Океан и береговая экспансия.|Мараэ, Тоа, береговые города.|Мараэ, Верфь, побережье.
+Османы|Завоевания и торговля.|Янычары, Большой базар, корсары.|Лагерь, Большой базар, Верфь.
+Финикия|Торговля и колонии.|Котон, бирема, города у моря.|Торговая площадь, Котон, Верфь.
+Швеция|Культура и наука (Нобелевская премия).|Музеи под открытым небом, Нобелевская премия.|Театральная площадь, Музей, Кампус.
+Канада|Мирная победа и туризм.|Хоккейные площадки, конная полиция.|Туризм, Хоккей, Культура.`.split("\n").map(l=>{const a=l.split("|");return[a[0],a.slice(1)]}));
+function guideHtml(){const q=($("#gq")?.value||"").trim().toLowerCase();return`<div class="card"><h2>Общие советы</h2><ul><li>Старт: разведчик, затем поселенец и строитель. К 60-му ходу желательно 3–4 города.</li><li>В столице раньше всего: Кампус и Святыня, потом Торговая площадь и Театр.</li><li>Следите за жильём и удобствами, иначе города перестанут расти.</li><li>Эврики и вдохновения ускоряют технологии и гражданские: берите их.</li><li>Держите хотя бы небольшую армию: варвары и соседи не прощают.</li></ul><p class="mut" style="font-size:13px">Гайды ниже — краткие ориентиры, не жёсткие правила.</p></div><div class="card"><h2>Гайды по лидерам</h2>${CIV.map((c,k)=>{if(q&&!(c.n+" "+c.l).toLowerCase().includes(q))return"";const g=GD[c.n],o=go==c.n;return`<div class="gd"><div class="gh" data-a="go" data-n="${c.n}"><i class="hx" style="--h:${k*37%360}">${c.n[0]}</i><div><b>${c.n}</b>${c.d?'<span class="dlc">DLC</span>':""}<div class="mut" style="font-size:13px">${c.l}</div></div><span>${o?"▲":"▼"}</span></div>${o&&g?`<div class="gb"><p><b>🎯 План:</b> ${g[0]}</p><p><b>🚀 Старт:</b> ${g[1]}</p><p><b>⚙ Куда качать:</b> ${g[2]}</p></div>`:""}</div>`}).join("")}</div>`}
+function civHtml(){const m={};S.g.forEach(g=>g.teams.forEach((t,i)=>t.m.forEach(p=>{const o=m[p.c]??={n:p.c,g:0,w:0};o.g++;if(i==g.w)o.w++})));
+const L=Object.values(m).sort((a,b)=>b.w/b.g-a.w/a.g||b.g-a.g);
+return`<div class="card"><h2>Статистика цивилизаций</h2>${L.length?`<table><tr><th></th><th>Цивилизация</th><th>Игр</th><th>Побед</th><th>%</th></tr>${L.map((o,i)=>{const c=ci(o.n);return`<tr><td>${i+1}</td><td>${esc(o.n)}${c.d?'<span class="dlc">DLC</span>':""}<div class="mut" style="font-size:12px">${esc(c.l)}</div></td><td>${o.g}</td><td class="win">${o.w}</td><td class="r">${Math.round(o.w/o.g*100)}%</td></tr>`}).join("")}</table><p class="mut" style="font-size:13px">Победа засчитывается всем игрокам победившей команды.</p>`:'<p class="mut">Пока нет сыгранных партий.</p>'}</div>`}
+function pfHtml(n){const p=rate().find(x=>x.n==n);if(!p)return"";
+const C={};let st=0,best=0;
+S.g.forEach(g=>{const i=g.teams.findIndex(t=>t.m.some(q=>q.n==n));if(i<0)return;const c=g.teams[i].m.find(q=>q.n==n).c,o=C[c]??={g:0,w:0};o.g++;if(i==g.w){o.w++;st++;best=Math.max(best,st)}else st=0});
+const ks=Object.keys(C),fav=[...ks].sort((a,b)=>C[b].g-C[a].g)[0],top=[...ks].sort((a,b)=>C[b].w-C[a].w)[0];
+const h=p.h,mx=Math.max(...h),mn=Math.min(...h),pts=h.map((v,i)=>`${i/(h.length-1||1)*300},${40-(v-mn)/(mx-mn||1)*36}`).join(" ");
+return`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(n)}</h2><button data-a="pfx">✕</button></div><div class="row" style="gap:22px;margin:10px 0"><div><div class="mut">Рейтинг</div><div class="big2">${p.r}</div></div><div><div class="mut">Победы / игры</div><div class="big2">${p.w}/${p.g}</div></div><div><div class="mut">Серия сейчас · лучшая</div><div class="big2">${st} · ${best}</div></div></div><div class="mut">Любимая цивилизация: <b style="color:var(--tx)">${fav?esc(fav)+" ("+C[fav].g+")":"—"}</b> · Больше всего побед: <b style="color:var(--tx)">${top&&C[top].w?esc(top)+" ("+C[top].w+")":"—"}</b></div><svg viewBox="0 0 300 44" preserveAspectRatio="none" style="width:100%;height:60px;margin-top:10px"><polyline points="${pts}" fill="none" stroke="#f0cf7a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`}
+const GR=[["Rise and Fall","Корея,Монголия,Нидерланды,Шотландия,Грузия,Мапуче,Кри,Зулусы"],["Gathering Storm","Венгрия,Инки,Мали,Маори,Османы,Финикия,Швеция,Канада"],["Нубия","Нубия"],["Персия и Македония","Персия,Македония"],["Польша","Польша"],["Австралия","Австралия"],["Кхмеры и Индонезия","Кхмеры,Индонезия"],["Майя и Гран-Колумбия","Майя,Гран-Колумбия"],["Эфиопия","Эфиопия"],["Вавилон","Вавилон"],["Византия и Галлия","Византия,Галлия"],["Вьетнам","Вьетнам"]],GRP={};
+GR.forEach((g,i)=>g[1].split(",").forEach(n=>GRP[n]=i));
+const pool=(d=S.dlc,x=S.dx)=>CIV.map((c,i)=>i).filter(i=>(!CIV[i].d||(d&&!x.includes(GRP[CIV[i].n])))&&!S.ban.includes(CIV[i].n));
+function spin(sel){const els=[...document.querySelectorAll(sel)];if(!els.length)return;const f=els.map(e=>e.innerHTML);let k=0;spinning=true;
+const iv=setInterval(()=>{k++;let go=0;els.forEach((e,i)=>{if(k*70>900+i*200){e.innerHTML=f[i];return}go=1;const v=CIV[Math.random()*CIV.length|0];e.textContent=v.n+" · "+v.l});if(!go){clearInterval(iv);spinning=false;render()}},70)}
+function add(){const i=$("#nm"),n=i.value.trim();if(!n)return;
+if(S.pl.some(p=>p.n.toLowerCase()==n.toLowerCase())){i.value="";return}
+S.pl.push({n,on:true});i.value="";save()}
+
+function render(){
+$("#hd").hidden=tab=="home";$("#sync").textContent=cloud?(SERR&&!ref?"⚠ "+SERR+" — данные пока только в этом браузере":DBB&&!ready&&!ref?"☁ Подключение к серверу… (если долго — проверьте адрес базы)":"☁ Данные на сервере, общие для всех"):"💾 Данные хранятся в этом браузере (перенос — через экспорт/импорт внизу)";
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+for(const t of["home","lobby","match","rating","prof","hist","civs","guide"])$("#"+t).hidden=t!=tab;
+$("#chips").innerHTML=S.pl.length?S.pl.map((p,i)=>`<span class="chip${p.on?"":" off"}" data-a="tog" data-i="${i}">${esc(p.n)}${S.man?`<u data-a="tmc" data-i="${i}" style="color:${TC[p.tm!=null?p.tm%S.t:i%S.t]};text-decoration:none;padding:0 4px">⚑${(p.tm!=null?p.tm%S.t:i%S.t)+1}</u>`:""}<b data-a="del" data-i="${i}">✕</b></span>`).join(""):'<span class="mut">Пока никого. Добавьте игроков выше.</span>';
+const n=S.pl.filter(p=>p.on).length;
+$("#opts").innerHTML=`<div class="row" style="justify-content:space-between"><div><div class="mut">Команд</div><div class="stp"><button data-a="tm">−</button><span>${S.t}</span><button data-a="tp">＋</button></div></div>
+<div><div class="mut">Цивилизации</div><div class="row"><button data-a="dlc0" class="${S.dlc?"":"on"}">Без DLC</button><button data-a="dlc1" class="${S.dlc?"on":""}">С DLC</button></div></div>
+<div><div class="mut">Выдача</div><div class="row"><button data-a="pk0" class="${S.pick||S.cm?"":"on"}">1 случайная</button><button data-a="pk1" class="${S.pick?"on":""}">3 на выбор</button><button data-a="pk2" class="${S.cm?"on":""}">Вручную</button></div></div><div><div class="mut">Команды</div><div class="row"><button data-a="bl0" class="${S.bal||S.man?"":"on"}">Случайно</button><button data-a="bl1" class="${S.bal?"on":""}">По рейтингу</button><button data-a="bl2" class="${S.man?"on":""}">Вручную</button></div></div><div class="mut">В партии: ${n} игр.</div></div>${S.dlc?`<div class="mut" style="margin-top:12px;font-size:13px">Дополнения в партии (нажмите, чтобы отключить):</div><div class="row" style="margin-top:6px">${GR.map((g,i)=>`<span class="chip${S.dx.includes(i)?" bn":""}" data-a="dx" data-i="${i}">${g[0]}</span>`).join("")}</div>`:""}<div style="margin-top:12px"><button data-a="bt">🚫 Баны (${S.ban.length}) ${banOpen?"▲":"▼"}</button></div>${banOpen?`<div class="row" style="margin-top:8px">${CIV.filter(c=>!c.d||(S.dlc&&!S.dx.includes(GRP[c.n]))).map(c=>`<span class="chip${S.ban.includes(c.n)?" bn":""}" data-a="ban" data-n="${c.n}">${c.n}</span>`).join("")}</div>`:""}<div style="margin-top:14px"><button class="big" data-a="draw">🎲 Раздать команды и цивилизации</button></div>`;
+const c=S.cur;
+$("#match").innerHTML=c?`<div class="card"><h2>Состав партии ${c.dlc?"· с DLC":"· без DLC"}</h2><div class="grid">${c.teams.map((t,a)=>`<div class="team" style="--tc:${TC[a]}"><h3>⚑ ${TN[a]}</h3>${t.m.map((p,b)=>{if(p.c==null)return`<div class="pl" style="display:block"><b>${esc(p.n)}</b> <span class="mut">— выберите цивилизацию</span><div class="opt">${p.o.length?"":selHtml(a,b,null)}${p.o.map(k=>`<button data-a="sel" data-i="${a}" data-j="${b}" data-k="${k}">${CIV[k].n}${CIV[k].d?" ⁺":""}<br><span class="mut">${CIV[k].l}</span></button>`).join("")}</div></div>`;const v=CIV[p.c];return`<div class="pl"><div class="who"><i class="hx" style="--h:${p.c*37%360}">${v.n[0]}</i><div><b>${esc(p.n)}</b><em class="cv" data-sp="${a}-${b}">${v.n}${v.d?'<span class="dlc">DLC</span>':""} · ${v.l}</em></div></div><div class="row" style="flex-wrap:nowrap;gap:4px"><button data-a="ce" data-i="${a}" data-j="${b}" title="Выбрать вручную">✎</button><button data-a="gg" data-n="${v.n}" title="Гайд">📖</button><button data-a="rr" data-i="${a}" data-j="${b}" title="Другая цивилизация">🎲</button></div>${ce==a+"-"+b?selHtml(a,b,p.c):""}</div>`}).join("")}</div>`).join("")}</div>
+<h2 style="margin-top:16px">Итог партии</h2><div class="row" style="margin-bottom:10px"><select id="vt"><option value="">Тип победы…</option><option>Научная</option><option>Культурная</option><option>Доминирование</option><option>Религиозная</option><option>По очкам</option><option>Другая</option></select><input id="mp" placeholder="Карта, сложность, ходы" maxlength="60"></div><h2>Кто победил?</h2><div class="row">${c.teams.some(t=>t.m.some(p=>p.c==null))?'<span class="mut">Сначала все выбирают цивилизации</span>':c.teams.map((t,a)=>`<button data-a="win" data-i="${a}" style="border-color:${TC[a]}">🏆 ${TN[a]}</button>`).join("")}<button data-a="cancel" class="mut">Отменить партию</button></div></div>`:'<div class="card"><p class="mut">Нет активной партии. Раздайте команды в лобби.</p></div>';
+const R=rate(),md=["🥇","🥈","🥉"];
+$("#rating").innerHTML=`${pf?pfHtml(pf):""}<div class="card"><h2>Таблица лидеров</h2>${R.length?`<table><tr><th></th><th>Игрок</th><th>Рейтинг</th><th>Победы</th><th>Игры</th><th>%</th></tr>${R.map((p,i)=>`<tr><td>${md[i]||i+1}</td><td><a data-a="pf" data-n="${esc(p.n)}" style="cursor:pointer;text-decoration:underline dotted">${esc(p.n)}</a></td><td class="r">${p.r}</td><td class="win">${p.w}</td><td>${p.g}</td><td>${Math.round(p.w/p.g*100)}%</td></tr>`).join("")}</table><p class="mut" style="font-size:13px">Старт — 1000 очков. Победа над сильной командой даёт больше очков.</p>`:'<p class="mut">Пока нет сыгранных партий.</p>'}</div>`;
+$("#civs").innerHTML=civHtml();$("#gl").innerHTML=guideHtml();$("#home").innerHTML=homeHtml2();$("#plist").innerHTML=plHtml();$("#hist").innerHTML=`<div class="card"><h2>Летопись партий</h2>${S.g.length?[...S.g].reverse().map(g=>`<div class="g"><div class="row" style="justify-content:space-between"><b>${g.d} ${g.dlc?"· с DLC":"· без DLC"}${g.vt?" · "+esc(g.vt):""}${g.mp?" · "+esc(g.mp):""}</b><span class="row"><button data-a="ged" data-i="${g.id}">✎</button><button data-a="gd" data-i="${g.id}">✕</button></span></div>${ge==g.id?geHtml(g):g.teams.map((t,i)=>`<div class="${i==g.w?"win":"mut"}">${i==g.w?"🏆":"⚑"} ${t.nm}: ${t.m.map(p=>esc(p.n)+" ("+esc(p.c)+")").join(", ")}</div>`).join("")}</div>`).join(""):'<p class="mut">Пусто.</p>'}</div>`}
+
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a],[data-t]");if(!el)return;
+const d=el.dataset,i=+d.i;
+if(d.t){tab=d.t;return render()}
+switch(d.a){
+case"add":return add();
+case"tog":S.pl[i].on=!S.pl[i].on;break;
+case"del":e.stopPropagation();S.pl.splice(i,1);break;
+case"tm":S.t=Math.max(2,S.t-1);break;
+case"tp":S.t=Math.min(6,S.t+1);break;
+case"dlc0":S.dlc=false;break;
+case"dlc1":S.dlc=true;break;
+case"dx":{const k=S.dx.indexOf(i);k<0?S.dx.push(i):S.dx.splice(k,1);break}
+case"bl0":S.bal=false;S.man=false;break;
+case"bl1":S.bal=true;S.man=false;break;
+case"bl2":S.man=true;S.bal=false;break;
+case"tmc":S.pl[i].tm=((S.pl[i].tm!=null?S.pl[i].tm%S.t:i%S.t)+1)%S.t;break;
+case"gg":$("#gq").value="";go=d.n;tab="guide";render();setTimeout(()=>document.querySelector('.gh[data-n="'+d.n+'"]')?.scrollIntoView({block:"center"}));return;
+case"go":go=go==d.n?null:d.n;return render();
+case"exp":{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="civ6-data.json";a.click();return}
+case"ce":ce=ce==i+"-"+d.j?null:i+"-"+d.j;return render();
+case"ged":ge=ge==i?null:i;return render();
+case"gcancel":ge=null;return render();
+case"gsave":{const g=S.g.find(x=>x.id==i);if(!g)return;const q=k=>document.querySelector('#hist [data-f="'+k+'"]');g.w=+q("w").value;g.vt=q("vt").value;g.mp=q("mp").value.trim();document.querySelectorAll('#hist [data-f="c"]').forEach(s=>{g.teams[+s.dataset.i].m[+s.dataset.j].c=s.value});ge=null;break}
+case"psave":return psave();
+case"pcancel":pe=null;["pn","ph","pd","ps"].forEach(k=>$("#"+k).value="");$("#pt").textContent="Новый профиль";return;
+case"ped":{const p=S.pr.find(x=>x.id==i);if(!p)return;pe=p.id;$("#pn").value=p.n;$("#ph").value=p.h;$("#pd").value=p.dc;$("#ps").value=p.st;$("#pt").textContent="Редактирование профиля";scrollTo(0,0);return}
+case"pdl":if(!confirm("Удалить профиль?"))return;S.pr=S.pr.filter(x=>x.id!=i);break;
+case"pad":{const p=S.pr.find(x=>x.id==i);if(p&&!S.pl.some(q=>q.n.toLowerCase()==p.n.toLowerCase()))S.pl.push({n:p.n,on:true});break}
+case"dg":diag();return;
+case"imp":$("#imf").click();return;
+case"pf":pf=d.n;return render();
+case"pfx":pf=null;return render();
+case"pk0":S.pick=false;S.cm=false;break;
+case"pk1":S.pick=true;S.cm=false;break;
+case"pk2":S.cm=true;S.pick=false;break;
+case"bt":banOpen=!banOpen;return render();
+case"ban":{const k=S.ban.indexOf(d.n);k<0?S.ban.push(d.n):S.ban.splice(k,1);break}
+case"sel":S.cur.teams[i].m[+d.j].c=+d.k;break;
+case"draw":return draw();
+case"rr":return reroll(i,+d.j);
+case"win":return fin(i);
+case"cancel":S.cur=null;tab="lobby";break;
+case"gd":if(!confirm("Удалить партию? Рейтинг пересчитается."))return;S.g=S.g.filter(g=>g.id!=i);break}
+save()});
+$("#nm").addEventListener("keydown",e=>{if(e.key=="Enter")add()});
+document.addEventListener("change",e=>{const el=e.target;if(el.dataset.ch!="cp"||el.value==="")return;S.cur.teams[+el.dataset.i].m[+el.dataset.j].c=+el.value;ce=null;save()});
+$("#gq").addEventListener("input",()=>{$("#gl").innerHTML=guideHtml()});
+$("#imf").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{JSON.parse(t);set(t);save()}catch(x){alert("Не удалось прочитать файл")}});e.target.value=""});
+
+let hj=null;try{hj=localStorage.getItem("civ6");if(hj)set(hj)}catch(e){}
+if(!hj)fetch("data.json").then(r=>r.ok?r.text():Promise.reject()).then(t=>{set(t);render()}).catch(()=>{});
+render();
+if(DBB){cloud=true;pull();setInterval(()=>{if(dirty&&ready)push();pull()},6000)}
+(async()=>{try{const db=window.claude&&await claude.use("db");if(!db)return;
+ref=db.doc("civ6/state");cloud=true;
+ref.onSnapshot(s=>{if(s.exists)set(s.data().j);if(!spinning)render()},()=>{});}catch(e){}})();
+</script></body></html>
