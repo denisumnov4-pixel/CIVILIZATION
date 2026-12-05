@@ -243,9 +243,9 @@ const split=s=>({g:Object.fromEntries(s.g.map(x=>[x.id,x])),pr:Object.fromEntrie
 function dfs(a,b){const u={};for(const k of["g","pr"]){const A=a?a[k]:{},B=b[k];for(const id in B)if(cj(B[id])!==cj(A[id]))u[k+"/"+id]=B[id];for(const id in A)if(!(id in B))u[k+"/"+id]=null}
 for(const k of["pl","cur","st"])if(cj(a&&a[k])!==cj(b[k]))u[k]=b[k]??null;return u}
 function push(){const n=split(S),u=dfs(SYN,n);if(!Object.keys(u).length){dirty=0;return}const prev=SYN;SYN=JSON.parse(JSON.stringify(n));pend++;
-fetch(DBB+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)}).then(r=>r.ok?(SERR="",dirty=0,lastOk=new Date().toLocaleTimeString("ru-RU"),render()):r.json().catch(()=>({})).then(e=>{throw e.error||"HTTP "+r.status})).catch(e=>{SERR="Запись: "+e;SYN=prev;dirty=1;render()}).finally(()=>{pend--;tp=Date.now();if(again&&!pend){again=0;pull()}})}
+fetch(DBB+"/.json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(u)}).then(r=>r.ok?(SERR="",dirty=0,lastOk=new Date().toLocaleTimeString("ru-RU"),render()):r.json().catch(()=>({})).then(e=>{throw e.error||"HTTP "+r.status})).catch(e=>{SERR="Запись: "+e;SYN=prev;dirty=1;render()}).finally(()=>{pend--;tp=Date.now();if(again&&!pend){again=0;pull()}})}
 function pull(){if(pend||dirty){again=1;return}
-fetch(DBB+".json").then(r=>r.json()).then(o=>{if(o&&o.error){SERR="Чтение: "+o.error;throw 0}SERR="";lastOk=new Date().toLocaleTimeString("ru-RU");$("#sync").textContent="☁ Данные на сервере, общие для всех · синхр. "+lastOk;o=o||{};const p=cj(o);if(ready&&p===lastP)return;lastP=p;
+fetch(DBB+"/.json").then(r=>r.json()).then(o=>{if(o&&o.error){SERR="Чтение: "+o.error;throw 0}SERR="";lastOk=new Date().toLocaleTimeString("ru-RU");$("#sync").textContent="☁ Данные на сервере, общие для всех · синхр. "+lastOk;o=o||{};const p=cj(o);if(ready&&p===lastP)return;lastP=p;
 if(!ready&&!o.g&&!o.pr&&!o.pl&&!o.cur&&!o.st){SYN=split(JSON.parse(JSON.stringify(D)));ready=true;push();render();return}
 const m=JSON.parse(JSON.stringify(D));m.g=Object.values(o.g||{}).sort((a,b)=>a.id-b.id);m.pr=Object.values(o.pr||{}).sort((a,b)=>a.id-b.id);m.pl=o.pl||[];m.cur=o.cur||null;Object.assign(m,o.st||{});
 if(m.cur)m.cur.teams.forEach(t=>t.m.forEach(q=>{q.o=q.o||[];if(q.c===undefined)q.c=null}));
@@ -399,7 +399,7 @@ $("#imf").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f
 let hj=null;if(!DBB)try{hj=localStorage.getItem("civ6");if(hj)set(hj)}catch(e){}
 if(!hj&&!DBB)fetch("data.json").then(r=>r.ok?r.text():Promise.reject()).then(t=>{set(t);render()}).catch(()=>{});
 render();
-if(DBB){cloud=true;pull();setInterval(()=>{if(dirty&&ready)push();pull()},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});if(!window.claude)try{const es=new EventSource(DBB+".json");es.addEventListener("put",()=>pull());es.addEventListener("patch",()=>pull())}catch(e){}}
+if(DBB){cloud=true;pull();setInterval(()=>{if(dirty&&ready)push();pull()},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});if(!window.claude)try{const es=new EventSource(DBB+"/.json");es.addEventListener("put",()=>pull());es.addEventListener("patch",()=>pull())}catch(e){}}
 (async()=>{try{const db=window.claude&&await claude.use("db");if(!db)return;
 ref=db.doc("civ6/state");cloud=true;
 ref.onSnapshot(s=>{if(s.exists)set(s.data().j);if(!spinning)render()},()=>{});}catch(e){}})();
